@@ -266,9 +266,10 @@ public class IconProvider {
      * and system-version.
      */
     public void updateSystemState() {
-        mSystemState = mSystemState.withLocaleAndSdk(
+        mSystemState = mSystemState.withLocaleAndSystemVersion(
                 mContext.getResources().getConfiguration().getLocales().toLanguageTags(),
-                Build.VERSION.SDK_INT);
+                Build.VERSION.SDK_INT,
+                Build.VERSION.INCREMENTAL);
     }
 
     /**

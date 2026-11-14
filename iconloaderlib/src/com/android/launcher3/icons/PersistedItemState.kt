@@ -34,7 +34,12 @@ class PersistedItemState private constructor(private val values: Array<String>) 
         return values.contentEquals(other.values)
     }
 
-    fun withLocaleAndSdk(locale: String, sdk: Int) = copy(locale = locale, sdk = sdk.toString())
+    /**
+     * The state with [locale] and the system version: [sdk] and [buildIncremental], since a system
+     * update can change the icon of a system app without changing its source dir.
+     */
+    fun withLocaleAndSystemVersion(locale: String, sdk: Int, buildIncremental: String) =
+        copy(locale = locale, sdk = "$sdk-$buildIncremental")
 
     fun withTheme(theme: String, isCircle: Boolean) =
         copy(theme = theme, isCircle = isCircle.toString())
